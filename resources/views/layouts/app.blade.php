@@ -153,13 +153,14 @@
                     </div>
                 </a>
 
-                <a class="nav-link {{ request()->routeIs('user.dashboard') ? 'active' : '' }}"
-                    href="{{ route('user.dashboard') }}">
+                <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}"
+                    href="{{ route('users.index') }}">
                     <span>👤</span>
                     <div>
                         Data User<br><small>Kelola akun & akses</small>
                     </div>
                 </a>
+
 
                 <a class="nav-link {{ request()->routeIs('karyawan.index') ? 'active' : '' }}"
                     href="{{ route('karyawan.index') }}">

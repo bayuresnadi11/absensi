@@ -2,18 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Karyawan extends Model
 {
     use HasFactory;
 
     protected $table = 'karyawan';
-
+    
     protected $fillable = [
-        'user_id',
         'nip',
+        'user_id',
         'jabatan',
         'departemen',
     ];
@@ -21,12 +21,12 @@ class Karyawan extends Model
     // Relasi ke User
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id', 'id');
     }
 
-    // Relasi ke Absensi (1 karyawan bisa banyak absensi)
+    // Relasi ke Absensi
     public function absensi()
     {
-        return $this->hasMany(Absensi::class);
+        return $this->hasMany(Absensi::class, 'karyawan_id', 'id');
     }
 }

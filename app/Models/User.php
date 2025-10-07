@@ -2,14 +2,12 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
     protected $fillable = [
@@ -35,6 +33,6 @@ class User extends Authenticatable
     // 🔗 Relasi ke Karyawan
     public function karyawan()
     {
-        return $this->hasOne(Karyawan::class);
+        return $this->hasOne(Karyawan::class, 'user_id', 'id');
     }
 }
